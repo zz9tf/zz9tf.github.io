@@ -36,21 +36,21 @@ export const resumeFiles = {
 // About Me Section
 export const aboutMe = {
   paragraphs: [
-    "Welcome to my academic website. I am a Ph.D. student in Computer Science at the University of Texas at Arlington, advised by Prof. Junzhou Huang in the SMILE Lab. My research lies at the intersection of biomedical machine learning, multimodal representation learning, and optimization dynamics. I am particularly interested in how information is injected, aligned, and optimized across heterogeneous modalities in complex learning systems.",
-    "My recent work spans computational pathology, functional genomics, and protein language models: heterogeneous aligned fusion for survival classification under missing modalities (MIDL 2026, Oral), response-space imbalance in yeast gene-deletion phenotype prediction (AAAI 2027), held-out-gene yeast knockout fitness prediction (BIBM 2026), and label-free pair acquisition for protein preference optimization (DPO).",
-    "More broadly, I am interested in how foundation models—such as protein language models (ESM2, ESM-C, ESM-IF1) and large language models—encode and transfer structured information. I explore principled methods for knowledge injection, wet-lab-in-the-loop experimental design, and optimization dynamics in multi-task learning.",
+    "Welcome to my academic website. I am a Ph.D. student in Computer Science at the University of Texas at Arlington, advised by Prof. Junzhou Huang in the SMILE Lab. My research centers on wet-lab-in-the-loop machine learning and data selection: deciding which experiments to run, which samples to measure, and which data a model should learn from when biological measurements are expensive, scarce, or highly imbalanced.",
+    "My current work develops DoPAIR, a label-free pair acquisition framework that chooses which protein variants to measure for stability preference optimization (DPO), matching full-data ProteinDPO with only 1% of measurements. Related work studies which responses and features a model actually learns from: response-space imbalance in yeast gene-deletion phenotype prediction (AAAI 2027), gene-level biological features for held-out-gene knockout fitness prediction (BIBM 2026), and heterogeneous aligned fusion for survival classification under missing modalities (MIDL 2026, Oral).",
+    "More broadly, I am interested in closing the loop between foundation models—such as protein language models (ESM2, ESM-C, ESM-IF1)—and the laboratory, using active learning, optimal experimental design, and preference optimization to make every measurement count.",
     "Previously, I worked on retrieval-augmented generation for scientific QA and on efficient recommender architectures, including a low-rank feature interaction method published at CIKM 2023.",
   ],
 };
 
 // Research Interests
 export const researchInterests = [
-  "Multimodal Learning under Missing Modalities",
-  "Computational Pathology & Biomedical AI",
-  "Protein Language Models & Knowledge Injection",
-  "Wet-Lab-in-the-Loop & Optimal Experimental Design",
+  "Wet-Lab-in-the-Loop Machine Learning",
+  "Data Selection & Active Learning",
+  "Optimal Experimental Design",
+  "Preference Optimization for Protein Language Models",
   "Imbalanced Regression in Functional Genomics",
-  "Multi-Task Optimization & Gradient Conflict",
+  "Multimodal Learning under Missing Modalities",
   "Retrieval-Augmented Generation",
 ];
 
@@ -322,6 +322,17 @@ export interface AIProjectArea {
 
 export const aiProjectAreas: AIProjectArea[] = [
   {
+    id: 5,
+    title: "Wet-Lab-in-the-Loop Data Selection",
+    highlights: [
+      "DoPAIR: label-free, domain-aware budget allocation with log-determinant pair selection",
+      "Chooses which protein variants to measure for stability preference optimization (DPO)",
+      "Shows none of 13 pointwise active-learning strategies consistently beats random acquisition",
+      "1% of measurements beats full-data ProteinDPO on ESM-IF1 (Pearson 0.680 vs. 0.668)",
+      "ESM2, ESM-C, ESM-IF1, ProtT5, Mamba-PTM; LoRA and adapter-based PEFT",
+    ],
+  },
+  {
     id: 1,
     title: "Biomedical & Computational Pathology AI",
     highlights: [
@@ -329,15 +340,6 @@ export const aiProjectAreas: AIProjectArea[] = [
       "WSI / TMA multiple instance learning (CLAM-style) and multimodal fusion pipelines",
       "Imbalanced regression for yeast gene-deletion phenotypes — RSER (AAAI 2027)",
       "Held-out-gene knockout fitness prediction with GO, GI, and FiLM scoring (BIBM 2026)",
-    ],
-  },
-  {
-    id: 5,
-    title: "Protein Language Models & Wet-Lab-in-the-Loop",
-    highlights: [
-      "DoPAIR: domain-aware, log-determinant pair acquisition for protein stability DPO",
-      "1% of measurements beats full-data ProteinDPO on ESM-IF1 (Pearson 0.680 vs. 0.668)",
-      "ESM2, ESM-C, ESM-IF1, ProtT5, Mamba-PTM; LoRA and adapter-based PEFT",
     ],
   },
   {
@@ -447,9 +449,9 @@ export const technicalSkills = [
 
 // Research page: vision + themes (narrative, "what I'm building")
 export const researchVision = [
-  "I develop machine learning methods for biomedical data where the most informative signal is the hardest to learn: modalities that are missing at test time, phenotypes that are rare in the response space, and experimental measurements that are expensive to collect. My work spans computational pathology, functional genomics, and protein engineering.",
-  "In computational pathology, I study how heterogeneous modalities—whole-slide images, tissue microarrays, and clinical records—can be aligned into a shared latent space so that survival models remain reliable when some modalities are absent. In functional genomics, I examine why yeast phenotype and knockout fitness predictors that look strong on aggregate metrics still miss sparse, biologically meaningful responses, and how gene-level knowledge such as Gene Ontology and genetic interactions helps predict unmeasured genes.",
-  "In protein engineering, I work on wet-lab-in-the-loop learning: deciding which variants to measure so that preference optimization of protein language models gets the most out of a small experimental budget. Across these settings, my goal is to diagnose where standard training silently fails and to design principled corrections—alignment, reweighting, and acquisition—that recover the signal that matters.",
+  "In biology, data is not free: every label comes from an experiment that costs time, reagents, and money. My research asks a simple question—which data should we collect, and which data should a model learn from?—and builds machine learning methods that keep the wet lab in the loop.",
+  "My central project is data selection for protein engineering. Preference optimization (DPO) can steer protein language models toward more stable variants, but it needs measured pairs, and we find that standard pointwise active learning does not pick informative pairs. I develop acquisition strategies that allocate an experimental budget across protein domains and select diverse, informative pairs, so that a model trained on a small fraction of measurements matches or exceeds one trained on all of them.",
+  "The same question appears in my other work from different angles. In functional genomics, aggregate metrics hide the sparse, biologically meaningful responses a model fails to learn, so I reweight training toward the response regions that matter and identify which gene-level features actually carry signal for unmeasured genes. In computational pathology, I align heterogeneous modalities so that survival models stay reliable when some data is simply not collected. Across these settings, my goal is to make every measurement count.",
 ];
 export interface ResearchThemePaper {
   label: string;
@@ -472,19 +474,12 @@ export interface ResearchTheme {
 export const researchThemes: ResearchTheme[] = [
   {
     id: 1,
-    title: "Multimodal Survival Learning under Missing Modalities",
+    title: "Wet-Lab-in-the-Loop Data Selection for Protein Engineering",
     problemContext:
-      "Clinical cohorts rarely observe every modality for every patient. Existing fusion methods implicitly assume that modality embeddings are already aligned, so misaligned or missing modalities among WSI, TMA, and clinical data propagate misleading signals into the fused representation.",
+      "Preference optimization (DPO) can steer protein language models toward more stable variants, but every preference pair requires wet-lab measurements. With a limited experimental budget, the key question is which variants to measure. Surprisingly, none of 13 pointwise active-learning strategies consistently beats random acquisition: individually informative variants do not yield informative preference pairs.",
     whatWeDo:
-      "We propose Heterogeneous Aligned Fusion (HAF), which aligns all seven HANCOCK modalities into a shared latent space for head and neck cancer survival classification. HAF achieves the best AUC (0.739) over late-, early-, attention-based, and bilinear-interaction fusion baselines and stays stable under up to 40% random modality drop at test time.",
-    image: "/research-themes/multimodal-alignment.png",
-    papers: [
-      {
-        label:
-          "Heterogeneous Aligned Fusion for Survival Classification (MIDL 2026, Oral)",
-        url: "https://openreview.net/pdf?id=XjyK23sUkI",
-      },
-    ],
+      "We develop DoPAIR, a label-free acquisition framework that selects data at the level of pairs rather than single variants. It first allocates the measurement budget across protein domains, then uses log-determinant selection to pick diverse, informative pairs within each domain. With only 1% of measurements, DoPAIR reaches Pearson 0.680 on ESM-IF1, versus 0.644 for random acquisition and 0.668 for full-data ProteinDPO, and improves 5 of 6 external benchmarks.",
+    papers: [],
   },
   {
     id: 2,
@@ -506,12 +501,19 @@ export const researchThemes: ResearchTheme[] = [
   },
   {
     id: 3,
-    title: "Wet-Lab-in-the-Loop Protein Preference Optimization",
+    title: "Multimodal Survival Learning under Missing Modalities",
     problemContext:
-      "Preference optimization (DPO) of protein language models needs pairs of measured variants, but wet-lab measurements are expensive. None of 13 pointwise active-learning strategies consistently beats random acquisition: individually informative variants do not yield informative preference pairs.",
+      "Clinical cohorts rarely observe every modality for every patient. Existing fusion methods implicitly assume that modality embeddings are already aligned, so misaligned or missing modalities among WSI, TMA, and clinical data propagate misleading signals into the fused representation.",
     whatWeDo:
-      "We develop DoPAIR, a label-free acquisition framework that combines domain-aware budget allocation with log-determinant pair selection. With only 1% of measurements, DoPAIR reaches Pearson 0.680 on ESM-IF1, versus 0.644 for random acquisition and 0.668 for full-data ProteinDPO, and improves 5 of 6 external benchmarks.",
-    papers: [],
+      "We propose Heterogeneous Aligned Fusion (HAF), which aligns all seven HANCOCK modalities into a shared latent space for head and neck cancer survival classification. HAF achieves the best AUC (0.739) over late-, early-, attention-based, and bilinear-interaction fusion baselines and stays stable under up to 40% random modality drop at test time.",
+    image: "/research-themes/multimodal-alignment.png",
+    papers: [
+      {
+        label:
+          "Heterogeneous Aligned Fusion for Survival Classification (MIDL 2026, Oral)",
+        url: "https://openreview.net/pdf?id=XjyK23sUkI",
+      },
+    ],
   },
   {
     id: 4,
