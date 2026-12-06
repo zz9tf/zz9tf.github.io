@@ -205,7 +205,7 @@ export default function Home() {
                         rel="noopener noreferrer"
                         className="text-blue-600 hover:underline"
                       >
-                        [Link]
+                        [{item.linkLabel}]
                       </a>
                     </p>
                   </div>

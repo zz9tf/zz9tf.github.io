@@ -61,42 +61,49 @@ export const newsItems = [
     content:
       'Our paper "Diagnosing and Mitigating Uneven Response-Space Recovery in Yeast Gene-Deletion Phenotype Prediction" has been accepted to AAAI 2027.',
     link: "https://openreview.net/forum?id=Hui7pI3hVE",
+    linkLabel: "AAAI 2027",
   },
   {
     date: "December 2026",
     content:
       "Presented our held-out-gene yeast knockout fitness paper at IEEE BIBM 2026, where I also served as a Student Volunteer, Session Chair, and high school student mentor.",
     link: "https://www3.cs.stonybrook.edu/~bibm2026/documents/MainConference/sec5/papers/B2333.pdf",
+    linkLabel: "BIBM 2026",
   },
   {
     date: "2026",
     content:
       'Our paper "Held-Out-Gene Yeast Knockout Fitness Prediction with Gene-Level Biological Features" has been accepted to IEEE BIBM 2026.',
     link: "https://www3.cs.stonybrook.edu/~bibm2026/documents/MainConference/sec5/papers/B2333.pdf",
+    linkLabel: "BIBM 2026",
   },
   {
     date: "2026",
     content:
       'Our paper "Heterogeneous Aligned Fusion for Survival Classification with Missing Modalities" has been accepted to MIDL 2026 as an Oral presentation.',
     link: "https://openreview.net/pdf?id=XjyK23sUkI",
+    linkLabel: "MIDL 2026",
   },
   {
     date: "January 2025",
     content:
       'Our paper "Multiple Abstraction Level Retrieve Augment Generation" was released on arXiv.',
     link: "https://arxiv.org/abs/2501.16952",
+    linkLabel: "arXiv",
   },
   {
     date: "December 2023",
     content:
       "Completed M.S. in Computer Science at Brandeis University.",
     link: "https://www.brandeis.edu/computer-science/",
+    linkLabel: "Brandeis CS",
   },
   {
     date: "October 2023",
     content:
       'Our paper "FiBiNet++: Reducing Model Size by Low-Rank Feature Interaction Layer for CTR Prediction" was published at CIKM 2023.',
     link: "https://dl.acm.org/doi/10.1145/3583780.3615242",
+    linkLabel: "CIKM 2023",
   },
 ];
 
