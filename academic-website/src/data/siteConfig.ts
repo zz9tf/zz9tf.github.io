@@ -36,10 +36,10 @@ export const resumeFiles = {
 // About Me Section
 export const aboutMe = {
   paragraphs: [
-    "Welcome to my academic website. I am a Ph.D. student in Computer Science at the University of Texas at Arlington, advised by Prof. Junzhou Huang. My research lies at the intersection of biomedical machine learning, multi-modal representation learning, and optimization dynamics. I am particularly interested in how information is injected, aligned, and optimized across heterogeneous modalities in complex learning systems.",
-    "My recent work focuses on heterogeneous aligned fusion for survival prediction under missing modalities (MIDL), multi-modal computational pathology, and gradient conflict in multi-objective learning. I investigate how shared and task-specific parameter subspaces evolve during training, and how optimization dynamics affect representation stability in biomedical models.",
-    "More broadly, I am interested in understanding how large models—such as protein foundation models and large language models—encode and transfer structured information. I aim to explore principled methods for information injection and unsupervised representation learning in foundation-scale systems.",
-    "Previously, I worked on efficient deep learning architectures and recommendation systems, including a low-rank feature interaction method presented at ICML 2023. Mzhegey current focus is on developing a deeper theoretical and empirical understanding of learning dynamics in multi-modal and multi-objective settings.",
+    "Welcome to my academic website. I am a Ph.D. student in Computer Science at the University of Texas at Arlington, advised by Prof. Junzhou Huang in the SMILE Lab. My research lies at the intersection of biomedical machine learning, multimodal representation learning, and optimization dynamics. I am particularly interested in how information is injected, aligned, and optimized across heterogeneous modalities in complex learning systems.",
+    "My recent work spans computational pathology, functional genomics, and protein language models: heterogeneous aligned fusion for survival classification under missing modalities (MIDL 2026, Oral), response-space imbalance in yeast gene-deletion phenotype prediction (AAAI 2027), held-out-gene yeast knockout fitness prediction (BIBM 2026), and label-free pair acquisition for protein preference optimization (DPO).",
+    "More broadly, I am interested in how foundation models—such as protein language models (ESM2, ESM-C, ESM-IF1) and large language models—encode and transfer structured information. I explore principled methods for knowledge injection, wet-lab-in-the-loop experimental design, and optimization dynamics in multi-task learning.",
+    "Previously, I worked on retrieval-augmented generation for scientific QA and on efficient recommender architectures, including a low-rank feature interaction method published at CIKM 2023.",
   ],
 };
 
@@ -47,33 +47,48 @@ export const aboutMe = {
 export const researchInterests = [
   "Multimodal Learning under Missing Modalities",
   "Computational Pathology & Biomedical AI",
-  "Heterogeneous Aligned Fusion",
-  "Multi-Objective Optimization & Gradient Conflict",
-  "Information Injection in Foundation Models",
-  "Representation Learning & Subspace Dynamics",
-  "Large-Scale Protein & Language Models",
+  "Protein Language Models & Knowledge Injection",
+  "Wet-Lab-in-the-Loop & Optimal Experimental Design",
+  "Imbalanced Regression in Functional Genomics",
+  "Multi-Task Optimization & Gradient Conflict",
+  "Retrieval-Augmented Generation",
 ];
 
 // News Items
 export const newsItems = [
   {
+    date: "December 2026",
+    content:
+      "Presented our held-out-gene yeast knockout fitness paper at IEEE BIBM 2026, where I also served as a Student Volunteer, Session Chair, and high school student mentor.",
+  },
+  {
     date: "2026",
     content:
-      'Our paper "Heterogeneous Aligned Fusion for Survival Prediction with Missing Modalities" has been accepted to Medical Imaging with Deep Learning (MIDL 2026).',
+      'Our paper "Diagnosing and Mitigating Uneven Response-Space Recovery in Yeast Gene-Deletion Phenotype Prediction" has been accepted to AAAI 2027.',
+  },
+  {
+    date: "2026",
+    content:
+      'Our paper "Held-Out-Gene Yeast Knockout Fitness Prediction with Gene-Level Biological Features" has been accepted to IEEE BIBM 2026.',
+  },
+  {
+    date: "2026",
+    content:
+      'Our paper "Heterogeneous Aligned Fusion for Survival Classification with Missing Modalities" has been accepted to MIDL 2026 as an Oral presentation.',
   },
   {
     date: "January 2025",
     content:
-      'Our paper "Multiple Abstraction Level Retrieve-Augment Generation" was released on arXiv.',
+      'Our paper "Multiple Abstraction Level Retrieve Augment Generation" was released on arXiv.',
+  },
+  {
+    date: "December 2023",
+    content: "Completed M.S. in Computer Science at Brandeis University.",
   },
   {
     date: "October 2023",
     content:
       'Our paper "FiBiNet++: Reducing Model Size by Low-Rank Feature Interaction Layer for CTR Prediction" was published at CIKM 2023.',
-  },
-  {
-    date: "December 2023",
-    content: "Completed M.S. in Computer Science at Brandeis University.",
   },
 ];
 
@@ -131,15 +146,29 @@ export const publications: Publication[] = [
   {
     id: 1,
     title:
-      "Heterogeneous Aligned Fusion for Survival Prediction with Missing Modalities",
+      "Diagnosing and Mitigating Uneven Response-Space Recovery in Yeast Gene-Deletion Phenotype Prediction",
+    authors: "Zheng, Z.; et al.",
+    venue: "The 41st AAAI Conference on Artificial Intelligence (AAAI)",
+    year: 2027,
+    url: "https://openreview.net/forum?id=Hui7pI3hVE",
+    isHighlighted: true,
+    abstract:
+      "We show that strong aggregate metrics in yeast gene-deletion phenotype prediction hide few-shot errors 1.3x to 8.8x larger than dense-region errors, and propose RSER (Response-Space Error-Adaptive Reweighting), which reduces few-shot MAE by 7.6% with wins on all 10 datasets across backbones and sequence representations.",
+    tags: ["Imbalanced Regression", "Functional Genomics", "Yeast Phenome"],
+  },
+
+  {
+    id: 2,
+    title:
+      "Heterogeneous Aligned Fusion for Survival Classification with Missing Modalities",
     authors: "Zheng, Z.; Guo, Y.; Hu, X.; Miao, Y.; Ma, H.; Gao, J.; Huang, J.",
     venue: "Medical Imaging with Deep Learning (MIDL)",
     year: 2026,
-    status: "To appear",
+    status: "Oral",
     url: "https://openreview.net/pdf?id=XjyK23sUkI",
     isHighlighted: true,
     abstract:
-      "We study multimodal survival prediction under naturally missing modalities and propose a heterogeneous aligned fusion framework to improve robustness and cross-modality alignment.",
+      "We propose Heterogeneous Aligned Fusion (HAF), which aligns all seven HANCOCK modalities (WSI, TMA, clinical, etc.) into a shared latent space for head and neck cancer survival classification, achieving the best AUC (0.739) over fusion baselines and staying stable under up to 40% random modality drop at test time.",
     tags: [
       "Multimodal Survival",
       "Missing Modalities",
@@ -150,7 +179,22 @@ export const publications: Publication[] = [
   },
 
   {
-    id: 2,
+    id: 3,
+    title:
+      "Held-Out-Gene Yeast Knockout Fitness Prediction with Gene-Level Biological Features",
+    authors:
+      "Zheng, Z.; Miao, Y.; Hu, X.; Ma, H.; Guo, Y.; Zhang, S.; Xu, L.; Huang, J.",
+    venue: "IEEE International Conference on Bioinformatics and Biomedicine (BIBM)",
+    year: 2026,
+    url: "https://www3.cs.stonybrook.edu/~bibm2026/documents/MainConference/sec5/papers/B2333.pdf",
+    isHighlighted: true,
+    abstract:
+      "We forecast complete fitness profiles of unmeasured yeast knockouts across thousands of conditions using gene-level biological features and condition-aware FiLM scoring, finding that genetic-interaction profiles carry the strongest signal and Gene Ontology adds complementary information.",
+    tags: ["Functional Genomics", "Gene Ontology", "Genetic Interactions"],
+  },
+
+  {
+    id: 4,
     title: "Multiple Abstraction Level Retrieve Augment Generation",
     authors: "Zheng, Z.; Ni, X.; Hong, P.",
     venue: "arXiv preprint",
@@ -165,7 +209,7 @@ export const publications: Publication[] = [
   },
 
   {
-    id: 3,
+    id: 5,
     title:
       "FiBiNet++: Reducing Model Size by Low-Rank Feature Interaction Layer for CTR Prediction",
     authors: "Zhang, P.; Zheng, Z.; Zhang, J.",
@@ -266,10 +310,19 @@ export const aiProjectAreas: AIProjectArea[] = [
     id: 1,
     title: "Biomedical & Computational Pathology AI",
     highlights: [
-      "Multimodal alignment for 7 modalities under missing-modality settings",
-      "Heterogeneous fusion for survival prediction (MIDL 2026)",
-      "Protein foundation model fine-tuning and structured knowledge injection",
-      "WSI preprocessing, patch sampling, and multimodal fusion pipelines",
+      "Heterogeneous Aligned Fusion of 7 HANCOCK modalities under missing modalities (MIDL 2026, Oral)",
+      "WSI / TMA multiple instance learning (CLAM-style) and multimodal fusion pipelines",
+      "Imbalanced regression for yeast gene-deletion phenotypes — RSER (AAAI 2027)",
+      "Held-out-gene knockout fitness prediction with GO, GI, and FiLM scoring (BIBM 2026)",
+    ],
+  },
+  {
+    id: 5,
+    title: "Protein Language Models & Wet-Lab-in-the-Loop",
+    highlights: [
+      "DoPAIR: domain-aware, log-determinant pair acquisition for protein stability DPO",
+      "1% of measurements beats full-data ProteinDPO on ESM-IF1 (Pearson 0.680 vs. 0.668)",
+      "ESM2, ESM-C, ESM-IF1, ProtT5, Mamba-PTM; LoRA and adapter-based PEFT",
     ],
   },
   {
@@ -304,9 +357,11 @@ export const aiProjectAreas: AIProjectArea[] = [
 
 /** AI Engineering Skills (aligned with resume; targeting Big Tech & Pharma). */
 export const aiEngineeringSkills = [
-  "PyTorch, TensorFlow, HuggingFace Transformers",
-  "Fine-tuning (LoRA/PEFT) & multimodal systems",
-  "RAG systems, embedding models",
+  "PyTorch, TensorFlow, HuggingFace Transformers, vLLM",
+  "Fine-tuning (LoRA/PEFT, adapters) & multimodal systems",
+  "Preference optimization (DPO) & optimal experimental design",
+  "Protein LMs: ESM2, ESM-C, ESM-IF1, ProtT5",
+  "RAG systems (LlamaIndex), embedding models",
   "Distributed training (DDP), mixed precision (AMP)",
   "Large-scale data preprocessing",
   "Docker, AWS, GPU training, experiment tracking",
@@ -321,9 +376,18 @@ export const projectsPageTagline =
 // Teaching Experience
 export const teachingExperience = [
   {
+    institution: "University of Texas at Arlington",
+    role: "Teaching Assistant with Prof. Marica",
+    period: "Jan. 2026 - Present",
+    courses: [
+      "CSE-1320: Intermediate Programming (C) - Fall 2026",
+      "CSE-1325: Object-Oriented Programming (Java) - Spring 2026",
+    ],
+  },
+  {
     institution: "Brandeis Computer Science Department",
     role: "Teaching Assistant with Prof. Timothy J. Hickey",
-    period: "Sep. 2022 - May 2023",
+    period: "Sep. 2022 - Dec. 2023",
     courses: [
       "COSI-10A: Introduction to Problem Solving in Python - Fall 2022 & Summer 2023",
       "COSI-153A: Mobile Application Development - Summer 2023",
@@ -386,7 +450,7 @@ export interface ResearchTheme {
   /** 1 short paragraph: what we do */
   whatWeDo: string;
   /** Figure or pipeline image path under public/ */
-  image: string;
+  image?: string;
   /** 1–2 related paper links */
   papers: ResearchThemePaper[];
 }
@@ -398,12 +462,12 @@ export const researchThemes: ResearchTheme[] = [
     problemContext:
       "Real-world biomedical data often has naturally missing modalities (e.g., one patient has imaging but no genomics). Standard fusion assumes all modalities are present and breaks under missingness. We need alignment and robustness that work when modalities are incomplete.",
     whatWeDo:
-      "We build heterogeneous aligned fusion frameworks so that representations stay comparable across modalities and missing patterns. Our MIDL work focuses on survival prediction: we align modality-specific encoders and fuse with mechanisms that remain valid under missing modalities, improving both robustness and cross-modality consistency.",
+      "We build heterogeneous aligned fusion frameworks so that representations stay comparable across modalities and missing patterns. Our MIDL work (HAF) aligns all seven HANCOCK modalities—WSI, TMA, and clinical data—into a shared latent space for head and neck cancer survival classification, reaching the best AUC (0.739) among fusion baselines and remaining stable under up to 40% random modality drop.",
     image: "/research-themes/multimodal-alignment.png",
     papers: [
       {
         label:
-          "Heterogeneous Aligned Fusion for Survival Prediction (MIDL 2026)",
+          "Heterogeneous Aligned Fusion for Survival Classification (MIDL 2026, Oral)",
         url: "https://openreview.net/pdf?id=XjyK23sUkI",
       },
     ],
@@ -424,8 +488,26 @@ export const researchThemes: ResearchTheme[] = [
     problemContext:
       "Foundation models (e.g., protein models, LLMs) encode huge amounts of structure. Injecting new information or aligning latent spaces in a principled way, especially without full supervision, remains an open challenge.",
     whatWeDo:
-      "We work on how to inject and align information in foundation-scale systems: probing and influencing protein model representations, and understanding LLM latent space structure for unsupervised or light-touch alignment. The aim is more principled methods for information injection and representation learning at scale.",
+      "We study how to inject structured biological knowledge into protein language models without degrading their pretrained representations. In a wet-lab-in-the-loop setting, DoPAIR combines domain-aware budget allocation with log-determinant pair selection to decide which protein variants to measure for stability DPO, outperforming full-data ProteinDPO with only 1% of measurements.",
     image: "/research-themes/information-injection.png",
     papers: [],
+  },
+  {
+    id: 4,
+    title: "Imbalanced Regression in Functional Genomics",
+    problemContext:
+      "Predicting yeast gene-deletion phenotypes and knockout fitness is a large-scale regression problem with highly skewed responses. Sample-averaged training yields strong aggregate metrics while systematically missing the sparse, biologically interesting responses, and fitness of unmeasured genes must be forecast across thousands of conditions.",
+    whatWeDo:
+      "We diagnose uneven response-space recovery and propose RSER, an error-adaptive reweighting scheme that reduces few-shot MAE by 7.6% across 10 datasets, 4 backbones, and 3 sequence representations. For held-out genes, we combine Gene Ontology, genetic-interaction profiles, and ESM2 embeddings with condition-aware FiLM scoring to predict complete fitness profiles over 4,487 genes and 7,682 conditions.",
+    papers: [
+      {
+        label: "Uneven Response-Space Recovery (AAAI 2027)",
+        url: "https://openreview.net/forum?id=Hui7pI3hVE",
+      },
+      {
+        label: "Held-Out-Gene Knockout Fitness (BIBM 2026)",
+        url: "https://www3.cs.stonybrook.edu/~bibm2026/documents/MainConference/sec5/papers/B2333.pdf",
+      },
+    ],
   },
 ];
