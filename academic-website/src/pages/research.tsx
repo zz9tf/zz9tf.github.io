@@ -21,7 +21,7 @@ const ResearchPage = () => {
           <h2 className="text-xl font-bold text-gray-800 mb-3">
             Research Vision
           </h2>
-          <p className="text-gray-700 text-lg leading-relaxed">
+          <div>
             {researchVision.map((vision, index) => (
               <p
                 className="text-gray-700 text-lg leading-relaxed mb-4"
@@ -30,7 +30,7 @@ const ResearchPage = () => {
                 {vision}
               </p>
             ))}
-          </p>
+          </div>
         </section>
 
         {/* Section 2 — Current Research Themes */}

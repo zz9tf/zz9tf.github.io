@@ -447,10 +447,9 @@ export const technicalSkills = [
 
 // Research page: vision + themes (narrative, "what I'm building")
 export const researchVision = [
-  "I study learning dynamics in multimodal biomedical AI systems, with a focus on survival prediction and risk modeling under heterogeneous and missing-modality settings. Using data such as histopathology images, structured clinical variables, and molecular signals, I investigate how architectural design and optimization strategies transform partially observed, noisy inputs into stable and learnable decision representations.",
-  "My research spans both molecular and imaging scales. At the molecular level, I fine-tune protein foundation models using more than two million sequences and inject post-translational modification (PTM) information to enhance structural and functional representation learning. At the imaging level, I analyze gradient interactions across multi-task pathology heads, characterizing structural subspace conflicts, stochastic batch-induced noise conflicts, and dominance imbalance among tasks. By studying how different gradient strategies reshape shared backbones, I seek optimization mechanisms that preserve task-relevant geometry while mitigating destructive interference.",
-  "Rather than viewing multimodal learning as simple fusion, I see machine learning more broadly as a mathematical process that organizes complex, noisy real-world information into structured representations capable of supporting reliable decisions. My goal is to understand how model structure and optimization dynamics shape this transformation—how they filter noise, integrate heterogeneous signals, and amplify task-relevant information within high-dimensional spaces.",
-  "Biomedical systems, with their multi-scale interactions, partial observability, and inherent uncertainty, make these structural challenges explicit. By studying how useful signals emerge and stabilize under such conditions, I aim to design AI systems that more deliberately and effectively extract what truly matters from data.",
+  "I develop machine learning methods for biomedical data where the most informative signal is the hardest to learn: modalities that are missing at test time, phenotypes that are rare in the response space, and experimental measurements that are expensive to collect. My work spans computational pathology, functional genomics, and protein engineering.",
+  "In computational pathology, I study how heterogeneous modalities—whole-slide images, tissue microarrays, and clinical records—can be aligned into a shared latent space so that survival models remain reliable when some modalities are absent. In functional genomics, I examine why yeast phenotype and knockout fitness predictors that look strong on aggregate metrics still miss sparse, biologically meaningful responses, and how gene-level knowledge such as Gene Ontology and genetic interactions helps predict unmeasured genes.",
+  "In protein engineering, I work on wet-lab-in-the-loop learning: deciding which variants to measure so that preference optimization of protein language models gets the most out of a small experimental budget. Across these settings, my goal is to diagnose where standard training silently fails and to design principled corrections—alignment, reweighting, and acquisition—that recover the signal that matters.",
 ];
 export interface ResearchThemePaper {
   label: string;
@@ -473,11 +472,11 @@ export interface ResearchTheme {
 export const researchThemes: ResearchTheme[] = [
   {
     id: 1,
-    title: "Multimodal Survival & Missing Modality Learning",
+    title: "Multimodal Survival Learning under Missing Modalities",
     problemContext:
-      "Real-world biomedical data often has naturally missing modalities (e.g., one patient has imaging but no genomics). Standard fusion assumes all modalities are present and breaks under missingness. We need alignment and robustness that work when modalities are incomplete.",
+      "Clinical cohorts rarely observe every modality for every patient. Existing fusion methods implicitly assume that modality embeddings are already aligned, so misaligned or missing modalities among WSI, TMA, and clinical data propagate misleading signals into the fused representation.",
     whatWeDo:
-      "We build heterogeneous aligned fusion frameworks so that representations stay comparable across modalities and missing patterns. Our MIDL work (HAF) aligns all seven HANCOCK modalities—WSI, TMA, and clinical data—into a shared latent space for head and neck cancer survival classification, reaching the best AUC (0.739) among fusion baselines and remaining stable under up to 40% random modality drop.",
+      "We propose Heterogeneous Aligned Fusion (HAF), which aligns all seven HANCOCK modalities into a shared latent space for head and neck cancer survival classification. HAF achieves the best AUC (0.739) over late-, early-, attention-based, and bilinear-interaction fusion baselines and stays stable under up to 40% random modality drop at test time.",
     image: "/research-themes/multimodal-alignment.png",
     papers: [
       {
@@ -489,31 +488,11 @@ export const researchThemes: ResearchTheme[] = [
   },
   {
     id: 2,
-    title: "Optimization Dynamics in Multi-Task Learning",
-    problemContext:
-      "Multi-task and multi-objective training often suffers from gradient conflict: objectives pull parameters in different directions. How shared vs. task-specific subspaces evolve, and how that affects representation stability, is still poorly understood.",
-    whatWeDo:
-      "We study optimization dynamics in multi-objective settings—how gradient conflict manifests, how parameter subspaces (shared vs. private) evolve during training, and how this affects representation quality in biomedical models. The goal is to design training and architecture choices that improve alignment and stability.",
-    image: "/research-themes/optimization-dynamics.png",
-    papers: [],
-  },
-  {
-    id: 3,
-    title: "Information Injection in Foundation Models",
-    problemContext:
-      "Foundation models (e.g., protein models, LLMs) encode huge amounts of structure. Injecting new information or aligning latent spaces in a principled way, especially without full supervision, remains an open challenge.",
-    whatWeDo:
-      "We study how to inject structured biological knowledge into protein language models without degrading their pretrained representations. In a wet-lab-in-the-loop setting, DoPAIR combines domain-aware budget allocation with log-determinant pair selection to decide which protein variants to measure for stability DPO, outperforming full-data ProteinDPO with only 1% of measurements.",
-    image: "/research-themes/information-injection.png",
-    papers: [],
-  },
-  {
-    id: 4,
     title: "Imbalanced Regression in Functional Genomics",
     problemContext:
-      "Predicting yeast gene-deletion phenotypes and knockout fitness is a large-scale regression problem with highly skewed responses. Sample-averaged training yields strong aggregate metrics while systematically missing the sparse, biologically interesting responses, and fitness of unmeasured genes must be forecast across thousands of conditions.",
+      "Yeast gene-deletion phenotypes and knockout fitness are highly skewed. Sample-averaged training yields strong aggregate metrics while hiding few-shot errors 1.3x to 8.8x larger than dense-region errors, and the fitness of unmeasured genes must be forecast across thousands of conditions.",
     whatWeDo:
-      "We diagnose uneven response-space recovery and propose RSER, an error-adaptive reweighting scheme that reduces few-shot MAE by 7.6% across 10 datasets, 4 backbones, and 3 sequence representations. For held-out genes, we combine Gene Ontology, genetic-interaction profiles, and ESM2 embeddings with condition-aware FiLM scoring to predict complete fitness profiles over 4,487 genes and 7,682 conditions.",
+      "We introduce RSER (Response-Space Error-Adaptive Reweighting), which reduces few-shot MAE by 7.6% with wins on all 10 datasets and improves 33/40 dataset-backbone and 27/30 dataset-representation settings. For held-out genes, we combine Gene Ontology, genetic-interaction profiles, and ESM2 embeddings with condition-aware FiLM scoring, raising per-gene Pearson from 0.138 to 0.175 over 4,487 genes and 7,682 conditions.",
     papers: [
       {
         label: "Uneven Response-Space Recovery (AAAI 2027)",
@@ -522,6 +501,29 @@ export const researchThemes: ResearchTheme[] = [
       {
         label: "Held-Out-Gene Knockout Fitness (BIBM 2026)",
         url: "https://www3.cs.stonybrook.edu/~bibm2026/documents/MainConference/sec5/papers/B2333.pdf",
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "Wet-Lab-in-the-Loop Protein Preference Optimization",
+    problemContext:
+      "Preference optimization (DPO) of protein language models needs pairs of measured variants, but wet-lab measurements are expensive. None of 13 pointwise active-learning strategies consistently beats random acquisition: individually informative variants do not yield informative preference pairs.",
+    whatWeDo:
+      "We develop DoPAIR, a label-free acquisition framework that combines domain-aware budget allocation with log-determinant pair selection. With only 1% of measurements, DoPAIR reaches Pearson 0.680 on ESM-IF1, versus 0.644 for random acquisition and 0.668 for full-data ProteinDPO, and improves 5 of 6 external benchmarks.",
+    papers: [],
+  },
+  {
+    id: 4,
+    title: "Multi-Level Retrieval-Augmented Generation",
+    problemContext:
+      "Fixed-size chunk retrieval fragments context and suffers from the lost-in-the-middle effect on long scientific documents, limiting the quality of retrieval-augmented question answering.",
+    whatWeDo:
+      "We build a scientific QA system that retrieves evidence at four abstraction levels, parsing 8,000+ PDFs with Grobid, LlamaIndex, and Vicuna-13B summarization, and improve RAGAS answer correctness by 25.73% over a standard RAG baseline.",
+    papers: [
+      {
+        label: "Multiple Abstraction Level RAG (arXiv 2025)",
+        url: "https://arxiv.org/abs/2501.16952",
       },
     ],
   },
