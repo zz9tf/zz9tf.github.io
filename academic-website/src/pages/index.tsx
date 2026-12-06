@@ -197,7 +197,17 @@ export default function Home() {
                 {newsItems.map((item, index) => (
                   <div key={index} className="border-l-4 border-blue-500 pl-4">
                     <p className="text-sm text-gray-500">{item.date}</p>
-                    <p className="text-gray-700">{item.content}</p>
+                    <p className="text-gray-700">
+                      {item.content}{" "}
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 hover:underline"
+                      >
+                        [Link]
+                      </a>
+                    </p>
                   </div>
                 ))}
               </div>
