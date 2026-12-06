@@ -66,7 +66,7 @@ export const newsItems = [
   {
     date: "December 2026",
     content:
-      "Presented our held-out-gene yeast knockout fitness paper at IEEE BIBM 2026, where I also served as a Student Volunteer, Session Chair, and high school student mentor.",
+      "Presented our held-out-gene yeast knockout fitness paper at IEEE BIBM 2026, where I also served as a Student Volunteer and Session Chair.",
     link: "https://www3.cs.stonybrook.edu/~bibm2026/documents/MainConference/sec5/papers/B2333.pdf",
     linkLabel: "BIBM 2026",
   },
