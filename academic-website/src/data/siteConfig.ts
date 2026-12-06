@@ -479,6 +479,7 @@ export const researchThemes: ResearchTheme[] = [
       "Preference optimization (DPO) can steer protein language models toward more stable variants, but every preference pair requires wet-lab measurements. With a limited experimental budget, the key question is which variants to measure. Surprisingly, none of 13 pointwise active-learning strategies consistently beats random acquisition: individually informative variants do not yield informative preference pairs.",
     whatWeDo:
       "We develop DoPAIR, a label-free acquisition framework that selects data at the level of pairs rather than single variants. It first allocates the measurement budget across protein domains, then uses log-determinant selection to pick diverse, informative pairs within each domain. With only 1% of measurements, DoPAIR reaches Pearson 0.680 on ESM-IF1, versus 0.644 for random acquisition and 0.668 for full-data ProteinDPO, and improves 5 of 6 external benchmarks.",
+    image: "/research-themes/wet-lab-data-selection.png",
     papers: [],
   },
   {
@@ -488,6 +489,7 @@ export const researchThemes: ResearchTheme[] = [
       "Yeast gene-deletion phenotypes and knockout fitness are highly skewed. Sample-averaged training yields strong aggregate metrics while hiding few-shot errors 1.3x to 8.8x larger than dense-region errors, and the fitness of unmeasured genes must be forecast across thousands of conditions.",
     whatWeDo:
       "We introduce RSER (Response-Space Error-Adaptive Reweighting), which reduces few-shot MAE by 7.6% with wins on all 10 datasets and improves 33/40 dataset-backbone and 27/30 dataset-representation settings. For held-out genes, we combine Gene Ontology, genetic-interaction profiles, and ESM2 embeddings with condition-aware FiLM scoring, raising per-gene Pearson from 0.138 to 0.175 over 4,487 genes and 7,682 conditions.",
+    image: "/research-themes/imbalanced-regression.png",
     papers: [
       {
         label: "Uneven Response-Space Recovery (AAAI 2027)",

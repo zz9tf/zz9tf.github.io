@@ -44,9 +44,9 @@ const ResearchPage = () => {
                 key={theme.id}
                 className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md"
               >
-                <div className="md:grid md:grid-cols-12">
+                <div>
                   {theme.image && (
-                    <div className="md:col-span-5 bg-gray-50 p-5 md:p-6">
+                    <div className="bg-gray-50 p-5 md:p-6">
                       <a
                         href={theme.image}
                         target="_blank"
@@ -55,11 +55,11 @@ const ResearchPage = () => {
                         title="Open figure in new tab"
                       >
                         <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-                          <div className="flex h-[260px] items-center justify-center md:h-[320px]">
+                          <div className="flex max-h-[480px] items-center justify-center">
                             <img
                               src={theme.image}
                               alt={`Figure for ${theme.title}`}
-                              className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                              className="max-h-[480px] max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                               loading="lazy"
                               decoding="async"
                             />
@@ -70,9 +70,7 @@ const ResearchPage = () => {
                   )}
 
                   {/* Text panel */}
-                  <div
-                    className={`${theme.image ? "md:col-span-7" : "md:col-span-12"} p-6 md:p-7`}
-                  >
+                  <div className="p-6 md:p-7">
                     <h3 className="text-xl font-semibold text-gray-900 tracking-tight">
                       {theme.title}
                     </h3>
