@@ -174,7 +174,8 @@ export const publications: Publication[] = [
     id: 1,
     title:
       "Diagnosing and Mitigating Uneven Response-Space Recovery in Yeast Gene-Deletion Phenotype Prediction",
-    authors: "Zheng, Z.; et al.",
+    authors:
+      "Zheng, Z.; Miao, Y.; Yan, J.; Ma, H.; Guo, Y.; Zhang, S.; Xu, L.; Huang, J.",
     venue: "The 41st AAAI Conference on Artificial Intelligence (AAAI)",
     year: 2027,
     url: "https://openreview.net/forum?id=Hui7pI3hVE",
