@@ -64,6 +64,18 @@ export const newsItems = [
     linkLabel: "AAAI 2027",
   },
   {
+    date: "2026",
+    content:
+      'Co-authored paper "Decomposed Representations Mitigate the Alignment–Specificity Trade-off in Multi-Omics" has been accepted to NeurIPS 2026.',
+    link: "https://neurips.cc/virtual/2026/poster/149003",
+    linkLabel: "NeurIPS 2026",
+  },
+  {
+    date: "2026",
+    content:
+      'Co-authored paper "GAMI: Gradient-Aligned Modality Importance for Multimodal Cancer Outcome Prediction" has been accepted to IEEE BIBM 2026.',
+  },
+  {
     date: "December 2026",
     content:
       "Presented our held-out-gene yeast knockout fitness paper at IEEE BIBM 2026 with a Student Travel Award, where I also served as a Student Volunteer and Session Chair.",

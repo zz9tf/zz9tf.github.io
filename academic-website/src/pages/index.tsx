@@ -199,14 +199,16 @@ export default function Home() {
                     <p className="text-sm text-gray-500">{item.date}</p>
                     <p className="text-gray-700">
                       {item.content}{" "}
-                      <a
-                        href={item.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:underline"
-                      >
-                        [{item.linkLabel}]
-                      </a>
+                      {item.link && (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 hover:underline"
+                        >
+                          [{item.linkLabel}]
+                        </a>
+                      )}
                     </p>
                   </div>
                 ))}
