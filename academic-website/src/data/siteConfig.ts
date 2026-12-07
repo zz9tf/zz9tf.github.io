@@ -119,6 +119,15 @@ export const newsItems = [
   },
 ];
 
+// Honors & Awards
+export const awards = [
+  {
+    title: "Student Travel Award",
+    issuer: "IEEE International Conference on Bioinformatics and Biomedicine (BIBM 2026)",
+    date: "Dec. 2026",
+  },
+];
+
 // Education
 export const education = [
   {

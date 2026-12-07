@@ -6,6 +6,7 @@ import {
   advisor,
   researchInterests,
   newsItems,
+  awards,
 } from "../data/siteConfig";
 
 export default function Home() {
@@ -183,6 +184,29 @@ export default function Home() {
               <ul className="list-disc pl-5 space-y-2 text-gray-600">
                 {researchInterests.map((interest, index) => (
                   <li key={index}>{interest}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg overflow-hidden mb-6">
+            <div className="p-6">
+              <h2 className="text-2xl font-bold text-gray-800 mb-4">
+                Honors &amp; Awards
+              </h2>
+              <ul className="space-y-2 text-gray-600">
+                {awards.map((award, index) => (
+                  <li key={index} className="flex justify-between gap-4">
+                    <span>
+                      <span className="font-semibold text-gray-800">
+                        {award.title}
+                      </span>
+                      , {award.issuer}
+                    </span>
+                    <span className="shrink-0 text-sm text-gray-500">
+                      {award.date}
+                    </span>
+                  </li>
                 ))}
               </ul>
             </div>
