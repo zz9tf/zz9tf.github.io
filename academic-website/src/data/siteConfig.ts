@@ -59,16 +59,16 @@ export const newsItems = [
   {
     date: "2026",
     content:
-      'Co-authored paper "Decomposed Representations Mitigate the Alignment–Specificity Trade-off in Multi-Omics" has been accepted to NeurIPS 2026.',
-    link: "https://neurips.cc/virtual/2026/poster/149003",
-    linkLabel: "NeurIPS 2026",
+      'Our paper "Diagnosing and Mitigating Uneven Response-Space Recovery in Yeast Gene-Deletion Phenotype Prediction" has been accepted to AAAI 2027.',
+    link: "https://openreview.net/forum?id=Hui7pI3hVE",
+    linkLabel: "AAAI 2027",
   },
   {
     date: "2026",
     content:
-      'Our paper "Diagnosing and Mitigating Uneven Response-Space Recovery in Yeast Gene-Deletion Phenotype Prediction" has been accepted to AAAI 2027.',
-    link: "https://openreview.net/forum?id=Hui7pI3hVE",
-    linkLabel: "AAAI 2027",
+      'Co-authored paper "Decomposed Representations Mitigate the Alignment–Specificity Trade-off in Multi-Omics" has been accepted to NeurIPS 2026.',
+    link: "https://neurips.cc/virtual/2026/poster/149003",
+    linkLabel: "NeurIPS 2026",
   },
   {
     date: "December 2026",
