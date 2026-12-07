@@ -59,6 +59,13 @@ export const newsItems = [
   {
     date: "2026",
     content:
+      'Co-authored paper "Decomposed Representations Mitigate the Alignment–Specificity Trade-off in Multi-Omics" has been accepted to NeurIPS 2026.',
+    link: "https://neurips.cc/virtual/2026/poster/149003",
+    linkLabel: "NeurIPS 2026",
+  },
+  {
+    date: "2026",
+    content:
       'Our paper "Diagnosing and Mitigating Uneven Response-Space Recovery in Yeast Gene-Deletion Phenotype Prediction" has been accepted to AAAI 2027.',
     link: "https://openreview.net/forum?id=Hui7pI3hVE",
     linkLabel: "AAAI 2027",
@@ -173,6 +180,21 @@ export const publications: Publication[] = [
   },
 
   {
+    id: 6,
+    title:
+      "Decomposed Representations Mitigate the Alignment–Specificity Trade-off in Multi-Omics",
+    authors:
+      "Dang, T. M.; Jiang, F.; Ma, H.; Guo, Y.; Yan, J.; Li, H.; Na, S.; Zheng, Z.; Tran, T. A.; Gao, J.; Huang, J.",
+    venue: "Conference on Neural Information Processing Systems (NeurIPS)",
+    year: 2026,
+    url: "https://neurips.cc/virtual/2026/poster/149003",
+    isHighlighted: false,
+    abstract:
+      "We propose scDecomp, which decomposes co-profiled single-cell multi-omics signals into redundant, unique, and synergistic components, so one representation can serve both cross-modal alignment and modality-specific tasks.",
+    tags: ["Multi-Omics", "Single-Cell", "Representation Learning"],
+  },
+
+  {
     id: 2,
     title:
       "Heterogeneous Aligned Fusion for Survival Classification with Missing Modalities",
@@ -206,6 +228,18 @@ export const publications: Publication[] = [
     abstract:
       "We forecast complete fitness profiles of unmeasured yeast knockouts across thousands of conditions using gene-level biological features and condition-aware FiLM scoring, finding that genetic-interaction profiles carry the strongest signal and Gene Ontology adds complementary information.",
     tags: ["Functional Genomics", "Gene Ontology", "Genetic Interactions"],
+  },
+
+  {
+    id: 7,
+    title:
+      "GAMI: Gradient-Aligned Modality Importance for Multimodal Cancer Outcome Prediction",
+    authors:
+      "Hu, X.; Guo, Y.; Zheng, Z.; Zhong, W.; Li, H.; Miao, Y.; Yan, J.; Ma, H.; Wu, Y.; Huang, J.",
+    venue: "IEEE International Conference on Bioinformatics and Biomedicine (BIBM)",
+    year: 2026,
+    isHighlighted: false,
+    tags: ["Multimodal Learning", "Cancer Outcome Prediction"],
   },
 
   {
