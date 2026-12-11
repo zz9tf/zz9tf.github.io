@@ -81,3 +81,4 @@ config.private.js
 academic-website/vault-src/
 academic-website/.vault-build/
 academic-website/.vault-password
+academic-website/.vault-passwords.json

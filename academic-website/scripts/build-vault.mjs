@@ -14,6 +14,8 @@ const STAGE_ROOT = path.join(ROOT, ".vault-build");
 const STAGE_DIR = path.join(STAGE_ROOT, PUBLIC_NAME);
 const OUT_DIR = path.join(ROOT, "public", PUBLIC_NAME);
 const PASSWORD_FILE = path.join(ROOT, ".vault-password");
+// Optional {"<slug>": "<password>"} overrides; every page not listed uses the shared password.
+const PASSWORD_MAP_FILE = path.join(ROOT, ".vault-passwords.json");
 const IGNORED = new Set([".DS_Store"]);
 
 /**
@@ -23,6 +25,20 @@ function readPassword() {
   if (process.env.VAULT_PASSWORD) return process.env.VAULT_PASSWORD;
   if (fs.existsSync(PASSWORD_FILE)) return fs.readFileSync(PASSWORD_FILE, "utf8").trim();
   throw new Error(`No password: set VAULT_PASSWORD or write it to ${PASSWORD_FILE}`);
+}
+
+/**
+ * Per-page passwords mean StatiCrypt's "remember me" cannot carry across the vault: it keeps one
+ * hash under a fixed localStorage key and wipes it as soon as a page fails to decrypt with it.
+ * A page with its own password therefore costs a re-entry whenever the reader moves between pages.
+ */
+function readPasswordOverrides() {
+  if (!fs.existsSync(PASSWORD_MAP_FILE)) return {};
+  const map = JSON.parse(fs.readFileSync(PASSWORD_MAP_FILE, "utf8"));
+  for (const [slug, value] of Object.entries(map)) {
+    if (typeof value !== "string" || !value) throw new Error(`Empty password for "${slug}" in ${PASSWORD_MAP_FILE}`);
+  }
+  return map;
 }
 
 /**
@@ -38,7 +54,7 @@ function collectPages() {
   }
   const pages = entries.map((e) => {
     const slug = e.name.slice(0, -".html".length);
-    if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) throw new Error(`Invalid slug "${slug}": use lowercase letters, digits and dashes`);
+    if (!/^[a-z0-9][a-z0-9.-]*$/.test(slug)) throw new Error(`Invalid slug "${slug}": use lowercase letters, digits, dots and dashes`);
     const html = fs.readFileSync(path.join(SRC_DIR, e.name), "utf8");
     const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1].trim() || slug;
     return { slug, title, html, mtime: fs.statSync(path.join(SRC_DIR, e.name)).mtime };
@@ -87,7 +103,11 @@ function renderIndex(pages) {
 
 function main() {
   const password = readPassword();
+  const overrides = readPasswordOverrides();
   const pages = collectPages();
+
+  const unknown = Object.keys(overrides).filter((slug) => !pages.some((p) => p.slug === slug));
+  if (unknown.length) throw new Error(`Password overrides for pages that do not exist: ${unknown.join(", ")}`);
 
   fs.rmSync(STAGE_ROOT, { recursive: true, force: true });
   fs.mkdirSync(STAGE_DIR, { recursive: true });
@@ -98,22 +118,31 @@ function main() {
   }
 
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
-  // Shared salt in .staticrypt.json makes "remember me" carry across all vault pages.
-  execFileSync(
-    "npx",
-    [
-      "staticrypt", STAGE_DIR, "-r",
-      "-d", path.dirname(OUT_DIR),
-      "--remember", "30",
-      "--template-title", "Protected",
-      "--template-instructions", "Enter the password to continue.",
-      "--template-button", "Unlock",
-      "--template-error", "Wrong password",
-      "--template-color-primary", "#171717",
-      "--template-color-secondary", "#f4f4f5",
-    ],
-    { cwd: ROOT, stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, STATICRYPT_PASSWORD: password } },
-  );
+  // One StatiCrypt run per page, so each can carry its own password. The shared salt in
+  // .staticrypt.json is read from ROOT, keeping key derivation identical across the vault.
+  const encrypt = (stageFile, outDir, pagePassword) =>
+    execFileSync(
+      "npx",
+      [
+        "staticrypt", stageFile,
+        "-d", outDir,
+        "--remember", "30",
+        "--template-title", "Protected",
+        "--template-instructions", "Enter the password to continue.",
+        "--template-button", "Unlock",
+        "--template-error", "Wrong password",
+        "--template-color-primary", "#171717",
+        "--template-color-secondary", "#f4f4f5",
+      ],
+      { cwd: ROOT, stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, STATICRYPT_PASSWORD: pagePassword } },
+    );
+
+  // The index lists every title, so it stays on the shared password: a per-page password would
+  // otherwise decide who sees the whole listing.
+  encrypt(path.join(STAGE_DIR, "index.html"), OUT_DIR, password);
+  for (const p of pages) {
+    encrypt(path.join(STAGE_DIR, p.slug, "index.html"), path.join(OUT_DIR, p.slug), overrides[p.slug] ?? password);
+  }
   fs.rmSync(STAGE_ROOT, { recursive: true, force: true });
 
   const outputs = fs.readdirSync(OUT_DIR, { recursive: true }).filter((f) => f.endsWith(".html"));
@@ -126,7 +155,8 @@ function main() {
     if (!html.includes("<head>")) throw new Error(`No <head> in ${file}; StatiCrypt template changed?`);
     fs.writeFileSync(file, html.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">'));
   }
-  console.log(`Encrypted ${pages.length} page(s) + index into public/${PUBLIC_NAME}/`);
+  const own = pages.filter((p) => overrides[p.slug]).length;
+  console.log(`Encrypted ${pages.length} page(s) + index into public/${PUBLIC_NAME}/ (${own} with their own password)`);
 }
 
 main();
