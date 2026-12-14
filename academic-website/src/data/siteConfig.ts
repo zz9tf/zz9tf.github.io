@@ -140,7 +140,7 @@ export const education = [
   {
     degree: "Ph.D. in Computer Science",
     institution: "University of Texas at Arlington",
-    period: "Aug. 2024 - Present",
+    period: "Aug. 2025 - Present",
     advisor: advisor.name,
     advisorUrl: advisor.url,
     status: "Ph.D. Student",
