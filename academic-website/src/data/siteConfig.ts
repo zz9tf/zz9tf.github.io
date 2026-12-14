@@ -57,6 +57,13 @@ export const researchInterests = [
 // News Items
 export const newsItems = [
   {
+    date: "December 2026",
+    content:
+      "Selected as a Student Volunteer for AAAI 2027 (February 16–23, 2027, Montréal, Canada).",
+    link: "https://aaai.org/conference/aaai/aaai-27/",
+    linkLabel: "AAAI 2027",
+  },
+  {
     date: "2026",
     content:
       'Our paper "Diagnosing and Mitigating Uneven Response-Space Recovery in Yeast Gene-Deletion Phenotype Prediction" has been accepted to AAAI 2027.',
