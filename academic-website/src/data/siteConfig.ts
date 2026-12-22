@@ -37,7 +37,7 @@ export const resumeFiles = {
 export const aboutMe = {
   paragraphs: [
     "Welcome to my academic website. I am a Ph.D. student in Computer Science at the University of Texas at Arlington, advised by Prof. Junzhou Huang in the SMILE Lab. My research centers on wet-lab-in-the-loop machine learning and data selection: deciding which experiments to run, which samples to measure, and which data a model should learn from when biological measurements are expensive, scarce, or highly imbalanced.",
-    "My current work develops DoPAIR, a label-free pair acquisition framework that chooses which protein variants to measure for stability preference optimization (DPO), matching full-data ProteinDPO with only 1% of measurements. Related work studies which responses and features a model actually learns from: response-space imbalance in yeast gene-deletion phenotype prediction (AAAI 2027), gene-level biological features for held-out-gene knockout fitness prediction (BIBM 2026), and heterogeneous aligned fusion for survival classification under missing modalities (MIDL 2026, Oral).",
+    "My current work develops DoPAIR, a label-free pair acquisition framework that chooses which protein variants to measure for stability preference optimization (DPO), matching full-data ProteinDPO with only 1% of measurements. Related work studies which responses and features a model actually learns from: response-space imbalance in yeast gene-deletion phenotype prediction (AAAI 2027), gene-level biological features for held-out-gene knockout fitness prediction (BIBM 2026), and heterogeneous aligned fusion for survival classification under missing modalities (MIDL 2026, Spotlight).",
     "More broadly, I am interested in closing the loop between foundation models—such as protein language models (ESM2, ESM-C, ESM-IF1)—and the laboratory, using active learning, optimal experimental design, and preference optimization to make every measurement count.",
     "Previously, I worked on retrieval-augmented generation for scientific QA and on efficient recommender architectures, including a low-rank feature interaction method published at CIKM 2023.",
   ],
@@ -99,7 +99,7 @@ export const newsItems = [
   {
     date: "2026",
     content:
-      'Our paper "Heterogeneous Aligned Fusion for Survival Classification with Missing Modalities" has been accepted to MIDL 2026 as an Oral presentation.',
+      'Our paper "Heterogeneous Aligned Fusion for Survival Classification with Missing Modalities" has been accepted to MIDL 2026 as a Spotlight presentation.',
     link: "https://openreview.net/pdf?id=XjyK23sUkI",
     linkLabel: "MIDL 2026",
   },
@@ -223,7 +223,7 @@ export const publications: Publication[] = [
     authors: "Zheng, Z.; Guo, Y.; Hu, X.; Miao, Y.; Ma, H.; Gao, J.; Huang, J.",
     venue: "Medical Imaging with Deep Learning (MIDL)",
     year: 2026,
-    status: "Oral",
+    status: "Spotlight",
     url: "https://openreview.net/pdf?id=XjyK23sUkI",
     isHighlighted: true,
     abstract:
@@ -392,7 +392,7 @@ export const aiProjectAreas: AIProjectArea[] = [
     id: 1,
     title: "Biomedical & Computational Pathology AI",
     highlights: [
-      "Heterogeneous Aligned Fusion of 7 HANCOCK modalities under missing modalities (MIDL 2026, Oral)",
+      "Heterogeneous Aligned Fusion of 7 HANCOCK modalities under missing modalities (MIDL 2026, Spotlight)",
       "WSI / TMA multiple instance learning (CLAM-style) and multimodal fusion pipelines",
       "Imbalanced regression for yeast gene-deletion phenotypes — RSER (AAAI 2027)",
       "Held-out-gene knockout fitness prediction with GO, GI, and FiLM scoring (BIBM 2026)",
@@ -568,7 +568,7 @@ export const researchThemes: ResearchTheme[] = [
     papers: [
       {
         label:
-          "Heterogeneous Aligned Fusion for Survival Classification (MIDL 2026, Oral)",
+          "Heterogeneous Aligned Fusion for Survival Classification (MIDL 2026, Spotlight)",
         url: "https://openreview.net/pdf?id=XjyK23sUkI",
       },
     ],

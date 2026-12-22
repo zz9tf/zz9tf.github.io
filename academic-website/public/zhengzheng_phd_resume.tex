@@ -205,15 +205,22 @@
     \renewcommand{\section}[2]{}%
 
     \begin{thebibliography}{9}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 
     \bibitem{Zheng2027AAAI}
     \textbf{Z. Zheng}, Y. Miao, J. Yan, H. Ma, Y. Guo, S. Zhang, L. Xu, and J. Huang. Diagnosing and Mitigating Uneven Response-Space Recovery in Yeast Gene-Deletion Phenotype Prediction. In \textit{The 41st AAAI Conference on Artificial Intelligence (AAAI)}, 2027. \href{https://openreview.net/forum?id=Hui7pI3hVE}{\color{blue}[Paper]}
 
+    \bibitem{Dang2026NeurIPS}
+    T. M. Dang, F. Jiang, H. Ma, Y. Guo, J. Yan, H. Li, S. Na, \textbf{Z. Zheng}, T. A. Tran, J. Gao, and J. Huang. Decomposed Representations Mitigate the Alignment--Specificity Trade-off in Multi-Omics. In \textit{Conference on Neural Information Processing Systems (NeurIPS)}, 2026. \href{https://neurips.cc/virtual/2026/poster/149003}{\color{blue}[Paper]}
+
     \bibitem{Zheng2026MIDL}
-    \textbf{Z. Zheng}, Y. Guo, X. Hu, Y. Miao, H. Ma, J. Gao, and J. Huang. Heterogeneous Aligned Fusion for Survival Classification with Missing Modalities. In \textit{Medical Imaging with Deep Learning (MIDL)}, 2026. \textbf{(Oral)} \href{https://openreview.net/pdf?id=XjyK23sUkI}{\color{blue}[Paper]}
+    \textbf{Z. Zheng}, Y. Guo, X. Hu, Y. Miao, H. Ma, J. Gao, and J. Huang. Heterogeneous Aligned Fusion for Survival Classification with Missing Modalities. In \textit{Medical Imaging with Deep Learning (MIDL)}, 2026. \href{https://openreview.net/pdf?id=XjyK23sUkI}{\color{blue}[Paper]}
 
     \bibitem{Zheng2026BIBM}
     \textbf{Z. Zheng}, Y. Miao, X. Hu, H. Ma, Y. Guo, S. Zhang, L. Xu, and J. Huang. Held-Out-Gene Yeast Knockout Fitness Prediction with Gene-Level Biological Features. In \textit{IEEE International Conference on Bioinformatics and Biomedicine (BIBM)}, 2026. \href{https://www3.cs.stonybrook.edu/~bibm2026/documents/MainConference/sec5/papers/B2333.pdf}{\color{blue}[Paper]}
+
+    \bibitem{Hu2026BIBM}
+    X. Hu, Y. Guo, \textbf{Z. Zheng}, W. Zhong, H. Li, Y. Miao, J. Yan, H. Ma, Y. Wu, and J. Huang. GAMI: Gradient-Aligned Modality Importance for Multimodal Cancer Outcome Prediction. In \textit{IEEE International Conference on Bioinformatics and Biomedicine (BIBM)}, 2026.
 
     \bibitem{Zheng2025RAG}
     \textbf{Z. Zheng}, X. Ni, and P. Hong. Multiple Abstraction Level Retrieve Augment Generation. \textit{arXiv preprint arXiv:2501.16952}, 2025. \href{https://arxiv.org/pdf/2501.16952}{\color{blue}[Paper]}
@@ -224,6 +231,26 @@
     \end{thebibliography}
     \endgroup
 
+\vspace{-7pt}
+
+%-----------TEACHING EXPERIENCE-----------
+\section{Teaching Experience}
+
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Texas at Arlington}{Jan. 2026 -- Present}
+      {Teaching Assistant with Prof. Marica}{Arlington, TX}
+      \resumeItemListStart
+        \resumeItem{CSE-1320: Intermediate Programming (C) - Fall 2026; CSE-1325: Object-Oriented Programming (Java) - Spring 2026}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Brandeis Computer Science Department}{Sep. 2022 -- Dec. 2023}
+      {Teaching Assistant with Prof. Timothy J. Hickey}{Waltham, MA}
+      \resumeItemListStart
+        \resumeItem{COSI-10A: Problem Solving in Python (Fall 2022 \& Summer 2023); COSI-153A: Mobile App Development (Summer 2023); COSI-29A: Discrete Structures (Fall 2023)}
+      \resumeItemListEnd
+    \resumeSubHeadingListEnd
 \vspace{-7pt}
 
 %-----------RESEARCH EXPERIENCE-----------
@@ -241,7 +268,7 @@
       \vspace{-2pt}
 
     \resumeSubheading
-      {Heterogeneous Aligned Fusion for Survival Classification (MIDL' 26, Oral)}{Aug. 2025 -- Jan. 2026}
+      {Heterogeneous Aligned Fusion for Cancer Survival (MIDL' 26, Spotlight)}{Aug. 2025 -- Jan. 2026}
       {Ph.D. Research, SMILE Lab with Prof. Junzhou Huang}{Arlington, TX}
       \resumeItemListStart
         \resumeItem{Proposed \textbf{Heterogeneous Aligned Fusion (HAF)}, aligning all seven HANCOCK modalities into a \textbf{shared latent space}, to enable robust head and neck cancer survival classification under missing modalities.}
@@ -256,7 +283,7 @@
       \resumeItemListStart
         \resumeItem{Studied held-out-gene knockout fitness prediction in yeast, leveraging gene-level biological features and condition-aware \textbf{FiLM} scoring to forecast complete fitness profiles of unmeasured knockouts across thousands of conditions.}
         \resumeItem{Found that \textbf{genetic-interaction (GI)} profiles carry the strongest predictive signal and \textbf{Gene Ontology} adds complementary functional information, while \textbf{ESM2-650M} embeddings contribute little once GO and GI are available.}
-        \resumeItem{Raised per-gene Pearson from 0.138 (ESM2 only) to \textbf{0.175} on 4,487 genes and 7,682 conditions, outperforming \textbf{GNN}-based variants; presented at IEEE BIBM 2026.}
+        \resumeItem{Raised per-gene Pearson from 0.138 (ESM2 only) to \textbf{0.175} on 4,487 genes $\times$ 7,682 conditions, beating \textbf{GNN} variants.}
       \resumeItemListEnd
       \vspace{-2pt}
 
@@ -274,8 +301,8 @@
       {Multiple Abstraction Level Retrieval-Augmented Generation (arXiv)}{Apr. 2024 -- Apr. 2025}
       {Visiting Research Scientist with Prof. Pengyu Hong}{Waltham, MA}
       \resumeItemListStart
-        \resumeItem{Built a scientific QA \textbf{RAG} system retrieving evidence at four abstraction levels, parsing 8,000+ PDFs with \textbf{Grobid}, \textbf{LlamaIndex}, and \textbf{Vicuna-13B} summarization.}
-        \resumeItem{Pinpointed that fixed-size chunk retrieval fragments context and suffers from the ``lost-in-the-middle'' effect on long scientific documents.}
+        \resumeItem{Built a scientific \textbf{RAG} system retrieving at 4 abstraction levels over 8,000+ PDFs (\textbf{Grobid}, \textbf{LlamaIndex}, \textbf{Vicuna-13B}).}
+        \resumeItem{Pinpointed that fixed-size chunk retrieval fragments context and suffers ``lost-in-the-middle'' on long papers.}
         \resumeItem{Improved \textbf{RAGAS} answer correctness by \textbf{25.73\%} over a standard RAG baseline.}
       \resumeItemListEnd
       \vspace{-2pt}
@@ -285,7 +312,7 @@
       {Research Fellow}{Remote}
       \resumeItemListStart
         \resumeItem{Contributed to CTR prediction for recommender systems with \textbf{FiBiNet++}, introducing a \textbf{Low Rank Layer} with \textbf{inner-product} bi-linear interaction and a grouped \textbf{SENet} ``squeeze'' step.}
-        \resumeItem{Showed that FiBiNet's bi-linear feature interaction dominates its non-embedding parameters, making the model too large for wide deployment.}
+        \resumeItem{Showed that bi-linear interaction dominates FiBiNet's non-embedding parameters, blocking wide deployment.}
         \resumeItem{Reduced non-embedding parameters by \textbf{12x to 16x} and improved training/inference efficiency by \textbf{37.50\% to 81.03\%}, outperforming DNN, DeepFM, xDeepFM, DCN, AutoInt, and DCN v2.}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
@@ -297,40 +324,13 @@
     \resumeSubheading
       {The 41st AAAI Conference on Artificial Intelligence (AAAI-27)}{Feb. 2027}
       {Student Volunteer}{Montr\'{e}al, Canada}
-      \resumeItemListStart
-        \resumeItem{Selected as a Student Volunteer to support on-site conference operations.}
-      \resumeItemListEnd
     \resumeSubheading
       {IEEE International Conference on Bioinformatics and Biomedicine (BIBM 2026)}{Dec. 2026}
       {Student Volunteer and Session Chair}{}
       \resumeItemListStart
-        \resumeItem{Student Volunteer for the BIBM 2026 conference.}
         \resumeItem{Session Chair for S3: Biomedical Signal Analysis I (main conference), and U1: Drug Discovery \& Molecular Design and U2: Protein Structure, Docking \& Immunoinformatics (UGHS).}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
-\vspace{-7pt}
-
-%-----------TEACHING EXPERIENCE-----------
-\section{Teaching Experience}
-
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {University of Texas at Arlington}{Jan. 2026 -- Present}
-      {Teaching Assistant with Prof. Marica}{Arlington, TX}
-      \resumeItemListStart
-        \resumeItem{CSE-1320 : Intermediate Programming (C) - Fall 2026}
-        \resumeItem{CSE-1325 : Object-Oriented Programming (Java) - Spring 2026}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Brandeis Computer Science Department}{Sep. 2022 -- Dec. 2023}
-      {Teaching Assistant with Prof. Timothy J. Hickey}{Waltham, MA}
-      \resumeItemListStart
-        \resumeItem{COSI-10A : Introduction to Problem Solving in Python - Fall 2022 \& Summer 2023}
-        \resumeItem{COSI-153A : Mobile Application Development - Summer 2023}
-        \resumeItem{COSI-29A : Discrete Structures - Fall 2023}
-      \resumeItemListEnd
-    \resumeSubHeadingListEnd
 \vspace{-7pt}
 
 \end{document}
