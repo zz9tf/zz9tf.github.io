@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  21 DEC 2026 18:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  21 DEC 2026 18:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -549,22 +549,13 @@ L3 programming layer <2025-01-18>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `zhengzheng_phd_resume.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `zhengzheng_phd_resume.out':
-(rerunfilecheck)             Before: 7168897C5CCBB40A46E604CC24142E5B;852
-(rerunfilecheck)             After:  F6BD0A79C85FAF51A6BB1FDEC335E818;852.
+Package rerunfilecheck Info: File `zhengzheng_phd_resume.out' has not changed.
+(rerunfilecheck)             Checksum: F6BD0A79C85FAF51A6BB1FDEC335E818;852.
  ) 
 Here is how much of TeX's memory you used:
  15016 strings out of 473190
  256765 string characters out of 5715801
- 674104 words of memory out of 5000000
+ 674173 words of memory out of 5000000
  38077 multiletter control sequences out of 15000+600000
  567392 words of font info for 69 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -579,7 +570,7 @@ ype1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/typ
 e1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmti10.pfb>
-Output written on zhengzheng_phd_resume.pdf (2 pages, 138528 bytes).
+Output written on zhengzheng_phd_resume.pdf (2 pages, 138553 bytes).
 PDF statistics:
  116 PDF objects out of 1000 (max. 8388607)
  92 compressed objects within 1 object stream
